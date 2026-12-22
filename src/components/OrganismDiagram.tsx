@@ -10,7 +10,7 @@ interface OrganismDiagramProps {
 
 export const OrganismDiagram: React.FC<OrganismDiagramProps> = ({
   type,
-  color = '#65DFBD',
+  color = '#5CE6C6',
   size = 112,
   className = '',
 }) => {
@@ -82,9 +82,9 @@ export const OrganismDiagram: React.FC<OrganismDiagramProps> = ({
           {/* Pyrenoid */}
           <circle cx="60" cy="81" r="6" fill={color} fillOpacity="0.28" stroke={color} strokeWidth="1.4" />
           {/* Nucleus */}
-          <circle cx="60" cy="56" r="8" fill="#A98AE8" fillOpacity="0.28" stroke="#A98AE8" strokeWidth="1.5" />
+          <circle cx="60" cy="56" r="8" fill="#B698F5" fillOpacity="0.32" stroke="#B698F5" strokeWidth="1.5" />
           {/* Eyespot */}
-          <circle cx="75" cy="49" r="3" fill="#E9B872" />
+          <circle cx="75" cy="49" r="3" fill="#F2C572" />
         </g>
       )}
 
@@ -125,7 +125,7 @@ export const OrganismDiagram: React.FC<OrganismDiagramProps> = ({
           <ellipse cx="68" cy="57" rx="11" ry="8" fill={color} fillOpacity="0.3" stroke={color} strokeWidth="1.3" />
           {/* Food & contractile vacuoles */}
           <circle cx="48" cy="70" r="4.5" stroke={color} strokeWidth="1.2" strokeOpacity="0.7" />
-          <circle cx="80" cy="43" r="4" stroke="#E9B872" strokeWidth="1.2" strokeOpacity="0.8" />
+          <circle cx="80" cy="43" r="4" stroke="#F2C572" strokeWidth="1.2" strokeOpacity="0.85" />
         </g>
       )}
 
@@ -138,8 +138,8 @@ export const OrganismDiagram: React.FC<OrganismDiagramProps> = ({
           {/* Central vacuole */}
           <circle cx="47" cy="68" r="10" fill={color} fillOpacity="0.18" stroke={color} strokeWidth="1.2" strokeOpacity="0.65" />
           {/* Nucleus */}
-          <circle cx="62" cy="57" r="6" fill="#A98AE8" fillOpacity="0.3" stroke="#A98AE8" strokeWidth="1.4" />
-          <circle cx="78" cy="43" r="4" fill="#A98AE8" fillOpacity="0.26" stroke="#A98AE8" strokeWidth="1.1" />
+          <circle cx="62" cy="57" r="6" fill="#B698F5" fillOpacity="0.34" stroke="#B698F5" strokeWidth="1.4" />
+          <circle cx="78" cy="43" r="4" fill="#B698F5" fillOpacity="0.3" stroke="#B698F5" strokeWidth="1.1" />
         </g>
       )}
 
@@ -153,10 +153,10 @@ export const OrganismDiagram: React.FC<OrganismDiagramProps> = ({
           <circle cx="100" cy="22" r="5" fill={color} fillOpacity="0.3" stroke={color} strokeWidth="1.5" />
           <circle cx="22" cy="26" r="4.5" fill={color} fillOpacity="0.3" stroke={color} strokeWidth="1.5" />
           <circle cx="102" cy="82" r="4.5" fill={color} fillOpacity="0.3" stroke={color} strokeWidth="1.5" />
-          <circle cx="54" cy="20" r="3.5" fill="#A98AE8" fillOpacity="0.4" stroke="#A98AE8" strokeWidth="1.3" />
+          <circle cx="54" cy="20" r="3.5" fill="#B698F5" fillOpacity="0.42" stroke="#B698F5" strokeWidth="1.3" />
           {/* Septa markers */}
-          <circle cx="50" cy="64" r="2" fill="#07121C" stroke={color} strokeWidth="1" />
-          <circle cx="76" cy="46" r="2" fill="#07121C" stroke={color} strokeWidth="1" />
+          <circle cx="50" cy="64" r="2" fill="#122338" stroke={color} strokeWidth="1" />
+          <circle cx="76" cy="46" r="2" fill="#122338" stroke={color} strokeWidth="1" />
         </g>
       )}
 
@@ -174,7 +174,7 @@ export const OrganismDiagram: React.FC<OrganismDiagramProps> = ({
           <line x1="40" y1="28" x2="80" y2="50" stroke={color} strokeWidth="1" strokeOpacity="0.35" />
           <line x1="80" y1="28" x2="40" y2="50" stroke={color} strokeWidth="1" strokeOpacity="0.35" />
           {/* DNA inside head */}
-          <path d="M51 32 C58 28, 62 40, 69 36 C66 46, 54 44, 52 50" stroke="#65DFBD" strokeWidth="1.4" strokeOpacity="0.7" fill="none" />
+          <path d="M51 32 C58 28, 62 40, 69 36 C66 46, 54 44, 52 50" stroke="#5CE6C6" strokeWidth="1.4" strokeOpacity="0.78" fill="none" />
           {/* Sheath */}
           <rect x="55" y="62" width="10" height="26" rx="2" fill={color} fillOpacity="0.22" stroke={color} strokeWidth="1.8" />
           <line x1="55" y1="69" x2="65" y2="69" stroke={color} strokeWidth="1.2" />
@@ -195,7 +195,7 @@ export const OrganismDiagram: React.FC<OrganismDiagramProps> = ({
           <rect x="29" y="42" width="62" height="36" rx="18" fill={color} fillOpacity="0.14" stroke={color} strokeWidth="2" strokeDasharray="6 3" />
           <rect x="35" y="47" width="50" height="26" rx="13" fill={color} fillOpacity="0.12" stroke={color} strokeWidth="1.6" />
           <circle cx="48" cy="60" r="4" fill={color} fillOpacity="0.45" />
-          <circle cx="60" cy="60" r="5" fill="#65DFBD" fillOpacity="0.45" />
+          <circle cx="60" cy="60" r="5" fill="#5CE6C6" fillOpacity="0.5" />
           <circle cx="72" cy="60" r="4" fill={color} fillOpacity="0.45" />
           {/* Archallum */}
           <path d="M91 58 C100 50, 106 68, 114 58" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.7" />
@@ -263,7 +263,7 @@ export const OrganismDiagram: React.FC<OrganismDiagramProps> = ({
               strokeOpacity="0.55"
             />
           ))}
-          <path d="M22 60 Q 60 54 98 60" stroke="#65DFBD" strokeWidth="1.5" strokeOpacity="0.75" fill="none" />
+          <path d="M22 60 Q 60 54 98 60" stroke="#5CE6C6" strokeWidth="1.5" strokeOpacity="0.82" fill="none" />
         </g>
       )}
     </svg>

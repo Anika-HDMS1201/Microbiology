@@ -83,17 +83,17 @@ export const SimulationCanvas: React.FC<SimulationCanvasProps> = ({
       const grad = ctx.createLinearGradient(0, 0, 0, height);
       grad.addColorStop(
         0,
-        `rgba(${Math.round(12 + bloomRatio * 14 + hypoxiaRatio * 18)}, ${Math.round(
-          34 + bloomRatio * 16 - hypoxiaRatio * 14,
-        )}, ${Math.round(48 - bloomRatio * 10 - hypoxiaRatio * 16)}, 1)`,
+        `rgba(${Math.round(24 + bloomRatio * 18 + hypoxiaRatio * 22)}, ${Math.round(
+          62 + bloomRatio * 22 - hypoxiaRatio * 18,
+        )}, ${Math.round(96 - bloomRatio * 14 - hypoxiaRatio * 20)}, 1)`,
       );
-      grad.addColorStop(1, '#07121C');
+      grad.addColorStop(1, '#11263E');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
 
       // Nutrient shimmer particles
       const nutDots = Math.min(50, Math.round(s.nutrients * 12));
-      ctx.fillStyle = 'rgba(101, 223, 189, 0.28)';
+      ctx.fillStyle = 'rgba(92, 230, 198, 0.36)';
       for (let i = 0; i < nutDots; i++) {
         const px = ((i * 73.1 + t * 8) % width);
         const py = ((i * 41.7 + Math.sin(t + i) * 12) % height);
@@ -125,26 +125,26 @@ export const SimulationCanvas: React.FC<SimulationCanvasProps> = ({
           if (e.y > height + 10) e.y = -10;
 
           if (e.kind === 'algae') {
-            ctx.fillStyle = 'rgba(101, 223, 189, 0.85)';
+            ctx.fillStyle = 'rgba(92, 230, 198, 0.9)';
             ctx.beginPath();
             ctx.arc(e.x, e.y, 4.2, 0, Math.PI * 2);
             ctx.fill();
           } else if (e.kind === 'cyano') {
-            ctx.fillStyle = 'rgba(91, 168, 181, 0.78)';
-            ctx.strokeStyle = 'rgba(101, 223, 189, 0.45)';
+            ctx.fillStyle = 'rgba(99, 194, 214, 0.85)';
+            ctx.strokeStyle = 'rgba(92, 230, 198, 0.55)';
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.arc(e.x, e.y, 4.6, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
           } else if (e.kind === 'bacteria') {
-            ctx.fillStyle = 'rgba(233, 184, 114, 0.8)';
+            ctx.fillStyle = 'rgba(242, 197, 114, 0.88)';
             ctx.beginPath();
             ctx.ellipse(e.x, e.y, 3.6, 1.8, Math.atan2(e.vy, e.vx), 0, Math.PI * 2);
             ctx.fill();
           } else if (e.kind === 'protozoa') {
-            ctx.fillStyle = 'rgba(169, 138, 232, 0.35)';
-            ctx.strokeStyle = 'rgba(169, 138, 232, 0.95)';
+            ctx.fillStyle = 'rgba(182, 152, 245, 0.4)';
+            ctx.strokeStyle = 'rgba(182, 152, 245, 0.98)';
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.ellipse(e.x, e.y, 8.2, 4.4, Math.atan2(e.vy, e.vx), 0, Math.PI * 2);
@@ -171,35 +171,27 @@ export const SimulationCanvas: React.FC<SimulationCanvasProps> = ({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-2xl border border-white/10 bg-[#07121C] ${
-        compact ? 'h-[190px]' : 'h-[240px]'
+      className={`relative w-full overflow-hidden rounded-xl border border-[#B6D6F2]/22 bg-[#11263E] ${
+        compact ? 'h-[190px]' : 'h-[250px]'
       }`}
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
 
-      <div className="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono">
-        <span className="rounded-full border border-white/15 bg-[#07121C]/80 px-2.5 py-0.5 text-[#E7F2F2] backdrop-blur-md">
-          {label ? `${label} · ` : ''}DAY {state.day}
+      <div className="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between text-xs font-mono tabular-nums">
+        <span className="rounded-md bg-[#12253E]/88 border border-[#B6D6F2]/20 px-2.5 py-1 text-[#F1F7FB]">
+          {label ? `${label} · ` : ''}Day {state.day}
         </span>
-        <span className="rounded-full border border-[#65DFBD]/25 bg-[#07121C]/80 px-2.5 py-0.5 text-[#65DFBD] backdrop-blur-md">
+        <span className="rounded-md bg-[#12253E]/88 border border-[#B6D6F2]/20 px-2.5 py-1 text-[#5CE6C6]">
           O₂ {state.oxygen.toFixed(1)} mg/L
         </span>
       </div>
 
-      <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#91A9B1]">
-        <div className="flex flex-wrap gap-2.5 rounded-lg border border-white/10 bg-[#07121C]/75 px-2.5 py-1 backdrop-blur-md">
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#65DFBD]" /> Algae ({state.algae.toFixed(1)})
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#5BA8B5]" /> Cyano ({state.cyanobacteria.toFixed(1)})
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#E9B872]" /> Bacteria ({state.bacteria.toFixed(1)})
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#A98AE8]" /> Protozoa ({state.protozoa.toFixed(1)})
-          </span>
+      <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-[#B6CBE0]">
+        <div className="flex flex-wrap gap-3 rounded-md bg-[#12253E]/88 border border-[#B6D6F2]/20 px-2.5 py-1">
+          <span className="text-[#5CE6C6]">Algae {state.algae.toFixed(1)}</span>
+          <span className="text-[#63C2D6]">Cyano {state.cyanobacteria.toFixed(1)}</span>
+          <span className="text-[#F2C572]">Bacteria {state.bacteria.toFixed(1)}</span>
+          <span className="text-[#B698F5]">Protozoa {state.protozoa.toFixed(1)}</span>
         </div>
       </div>
     </div>

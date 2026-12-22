@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Menu, X, Microscope, ShieldCheck } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { OrganismDrawer } from './OrganismDrawer';
 import { MicroAiWidget } from './MicroAiWidget';
 
-const NAV_ITEMS = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/ecosystems', label: 'Ecosystem Explorer' },
+const NAV_LINKS = [
+  { to: '/ecosystems', label: 'Ecosystems' },
   { to: '/scenario-studio', label: 'Scenario Studio' },
-  { to: '/data-lab', label: 'Micro Data Lab' },
-  { to: '/research', label: 'Research Discoveries' },
+  { to: '/data-lab', label: 'Data Lab' },
+  { to: '/research', label: 'Research' },
   { to: '/about', label: 'About' },
 ];
 
@@ -16,163 +16,130 @@ export const Layout: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#07121C] text-[#E7F2F2]">
-      {/* Sticky Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-white/8 bg-[#07121C]/82 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="group flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#65DFBD]/35 bg-[#65DFBD]/12 text-[#65DFBD] transition group-hover:bg-[#65DFBD]/20">
-              <Microscope className="h-5 w-5" />
-            </div>
-            <div className="leading-tight">
-              <div className="text-sm font-bold tracking-[0.18em] text-[#E7F2F2]">MICROVERSE</div>
-              <div className="hidden text-[10px] tracking-wide text-[#91A9B1] sm:block">
-                Microbial Ecology Platform
-              </div>
-            </div>
+    <div className="relative min-h-screen flex flex-col bg-[#122338] text-[#F1F7FB]">
+      {/* Soft ambient color glow behind frosted panels */}
+      <div className="pointer-events-none fixed inset-0 z-0 mv-aurora-bg" aria-hidden="true" />
+
+      {/* Strict 3-zone frosted top bar contract */}
+      <header className="sticky top-0 z-40 h-16 bg-[#142740]/80 backdrop-blur-md border-b border-[#B6D6F2]/18">
+        <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between gap-8">
+          {/* Zone 1: Single-line wordmark only */}
+          <Link
+            to="/"
+            onClick={() => setMobileOpen(false)}
+            className="font-display text-lg font-bold tracking-tight text-[#F1F7FB] whitespace-nowrap shrink-0 hover:text-[#5CE6C6] transition-colors"
+          >
+            MICROVERSE
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
-            {NAV_ITEMS.map((item) => (
+          {/* Zone 2: 5 concise single-line text nav links */}
+          <nav className="hidden md:flex items-center gap-7" aria-label="Primary navigation">
+            {NAV_LINKS.map((link) => (
               <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
+                key={link.to}
+                to={link.to}
                 className={({ isActive }) =>
-                  `rounded-full px-3.5 py-1.5 text-[13px] font-medium transition ${
+                  `text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
                     isActive
-                      ? 'border border-[#65DFBD]/30 bg-[#65DFBD]/12 text-[#65DFBD]'
-                      : 'text-[#91A9B1] hover:bg-white/5 hover:text-[#E7F2F2]'
+                      ? 'text-[#F1F7FB] border-[#5CE6C6]'
+                      : 'text-[#B6CBE0] border-transparent hover:text-[#F1F7FB]'
                   }`
                 }
               >
-                {item.label}
+                {link.label}
               </NavLink>
             ))}
           </nav>
 
-          {/* Secondary utility shortcut + Mobile trigger */}
-          <div className="flex items-center gap-2.5">
+          {/* Zone 3: 1 primary action */}
+          <div className="flex items-center gap-3 shrink-0">
             <Link
-              to="/organisms"
-              className="hidden rounded-full border border-white/12 bg-[#101F2A] px-3.5 py-1.5 text-xs font-medium text-[#E7F2F2] transition hover:border-[#A98AE8]/50 hover:text-[#A98AE8] sm:inline-flex"
+              to="/ecosystems"
+              className="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#5CE6C6] text-[#0F2034] text-xs font-semibold hover:bg-[#7CECD2] transition-colors whitespace-nowrap shrink-0 shadow-[0_0_20px_-6px_rgba(92,230,198,0.55)]"
             >
-              Organism Library
+              Explore 3D
             </Link>
             <button
               type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              className="inline-flex items-center justify-center rounded-xl border border-white/12 bg-[#101F2A] p-2 text-[#E7F2F2] lg:hidden"
+              onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileOpen}
+              className="md:hidden p-2 rounded-lg text-[#F1F7FB] hover:bg-[#223F63] transition-colors"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Nav Menu */}
+        {/* Mobile dropdown */}
         {mobileOpen && (
-          <div className="border-t border-white/10 bg-[#0A1722] px-4 py-3 lg:hidden">
-            <nav className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `rounded-xl px-3.5 py-2.5 text-sm font-medium ${
-                      isActive
-                        ? 'bg-[#65DFBD]/14 text-[#65DFBD]'
-                        : 'text-[#91A9B1] hover:bg-white/5 hover:text-[#E7F2F2]'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-              <NavLink
+          <nav
+            className="md:hidden bg-[#162C47]/96 backdrop-blur-md border-b border-[#B6D6F2]/18 px-6 py-4 flex flex-col gap-3"
+            aria-label="Mobile navigation"
+          >
+            <Link
+              to="/"
+              onClick={() => setMobileOpen(false)}
+              className="text-sm font-medium text-[#F1F7FB] py-1"
+            >
+              Home
+            </Link>
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => setMobileOpen(false)}
+                className="text-sm font-medium text-[#B6CBE0] hover:text-[#F1F7FB] py-1"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <div className="pt-2 border-t border-[#B6D6F2]/16 flex items-center gap-4">
+              <Link
                 to="/organisms"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#A98AE8] hover:bg-white/5"
+                className="text-sm text-[#5CE6C6]"
               >
-                Organism Database
-              </NavLink>
-              <NavLink
+                Microbe Library
+              </Link>
+              <Link
                 to="/relationships"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#5BA8B5] hover:bg-white/5"
+                className="text-sm text-[#5CE6C6]"
               >
-                Microbial Relationships
-              </NavLink>
-            </nav>
-          </div>
+                Relationships
+              </Link>
+            </div>
+          </nav>
         )}
       </header>
 
-      {/* Main Route View */}
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         <Outlet />
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-white/8 bg-[#050E16]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid gap-10 md:grid-cols-4">
-            <div className="md:col-span-2">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#65DFBD]/35 bg-[#65DFBD]/12 text-[#65DFBD]">
-                  <Microscope className="h-4 w-4" />
-                </div>
-                <span className="text-sm font-bold tracking-[0.2em]">MICROVERSE</span>
-              </div>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-[#91A9B1]">
-                Explore Life at the Microscopic Level. An educational, theoretical, and computational microbiology platform built for transparent scientific discovery.
-              </p>
-              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#65DFBD]/20 bg-[#65DFBD]/8 px-3 py-1 text-[11px] text-[#65DFBD]">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                Simulations &amp; synthetic datasets are explicitly labelled.
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#E7F2F2]">Platform</h4>
-              <ul className="mt-3 space-y-2 text-xs text-[#91A9B1]">
-                <li><Link to="/ecosystems" className="hover:text-[#65DFBD]">Ecosystem Explorer</Link></li>
-                <li><Link to="/organisms" className="hover:text-[#65DFBD]">Organism Database</Link></li>
-                <li><Link to="/relationships" className="hover:text-[#65DFBD]">Microbial Relationships</Link></li>
-                <li><Link to="/scenario-studio" className="hover:text-[#65DFBD]">Scenario Studio</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#E7F2F2]">Research &amp; Data</h4>
-              <ul className="mt-3 space-y-2 text-xs text-[#91A9B1]">
-                <li><Link to="/data-lab" className="hover:text-[#65DFBD]">Micro Data Lab</Link></li>
-                <li><Link to="/research" className="hover:text-[#65DFBD]">Research Discoveries</Link></li>
-                <li><Link to="/about" className="hover:text-[#65DFBD]">About &amp; Methodology</Link></li>
-                <li>
-                  <a
-                    href="https://www.ncbi.nlm.nih.gov/taxonomy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#65DFBD]"
-                  >
-                    NCBI Taxonomy Reference
-                  </a>
-                </li>
-              </ul>
-            </div>
+      {/* Quiet frosted footer */}
+      <footer className="relative z-10 border-t border-[#B6D6F2]/16 bg-[#0F2034]/72 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="space-y-1">
+            <p className="font-display text-sm font-bold tracking-tight text-[#F1F7FB]">
+              MICROVERSE
+            </p>
+            <p className="text-xs text-[#B6CBE0]">
+              Explore Life at the Microscopic Level. Educational microbiology platform — no culturing protocols included.
+            </p>
           </div>
-
-          <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/8 pt-6 text-xs text-[#91A9B1]/80 sm:flex-row sm:items-center">
-            <span>© {new Date().getFullYear()} MicroVerse — A Universe You Cannot See. A World You Can Explore.</span>
-            <span>Educational &amp; computational use only · No culturing protocols</span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#B6CBE0]">
+            <Link to="/organisms" className="hover:text-[#F1F7FB] transition-colors">Microbes</Link>
+            <Link to="/relationships" className="hover:text-[#F1F7FB] transition-colors">Relationships</Link>
+            <Link to="/scenario-studio" className="hover:text-[#F1F7FB] transition-colors">Scenario Studio</Link>
+            <Link to="/data-lab" className="hover:text-[#F1F7FB] transition-colors">Data Lab</Link>
+            <Link to="/about" className="hover:text-[#F1F7FB] transition-colors">About</Link>
           </div>
         </div>
       </footer>
 
+      <OrganismDrawer />
       <MicroAiWidget />
     </div>
   );

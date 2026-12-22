@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { AppProvider } from './context/AppContext';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { EcosystemExplorerPage } from './pages/EcosystemExplorerPage';
@@ -20,22 +21,24 @@ const ScrollToTop: React.FC = () => {
 
 export function App() {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="/ecosystems" element={<EcosystemExplorerPage />} />
-          <Route path="/organisms" element={<OrganismDatabasePage />} />
-          <Route path="/relationships" element={<RelationshipsPage />} />
-          <Route path="/scenario-studio" element={<ScenarioStudioPage />} />
-          <Route path="/data-lab" element={<MicroDataLabPage />} />
-          <Route path="/research" element={<ResearchPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <AppProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="/ecosystems" element={<EcosystemExplorerPage />} />
+            <Route path="/organisms" element={<OrganismDatabasePage />} />
+            <Route path="/relationships" element={<RelationshipsPage />} />
+            <Route path="/scenario-studio" element={<ScenarioStudioPage />} />
+            <Route path="/data-lab" element={<MicroDataLabPage />} />
+            <Route path="/research" element={<ResearchPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AppProvider>
   );
 }
 

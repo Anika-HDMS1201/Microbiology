@@ -71,28 +71,28 @@ export const HeroMicroCanvas: React.FC = () => {
       }
     };
 
-    addGroup(16, 'bacteria', 10, 16, 0.55, '#65DFBD', 0.85);
-    addGroup(9, 'alga', 14, 21, 0.35, '#5BA8B5', 0.88);
-    addGroup(4, 'protozoa', 22, 29, 0.65, '#A98AE8', 0.82);
-    addGroup(4, 'fungus', 24, 34, 0.14, '#E9B872', 0.55);
-    addGroup(20, 'organic', 2.5, 5.5, 0.25, '#91A9B1', 0.4);
-    addGroup(34, 'nutrient', 1.2, 2.8, 0.4, '#65DFBD', 0.55);
+    addGroup(16, 'bacteria', 10, 16, 0.55, '#5CE6C6', 0.9);
+    addGroup(9, 'alga', 14, 21, 0.35, '#63C2D6', 0.92);
+    addGroup(4, 'protozoa', 22, 29, 0.65, '#B698F5', 0.88);
+    addGroup(4, 'fungus', 24, 34, 0.14, '#F2C572', 0.66);
+    addGroup(20, 'organic', 2.5, 5.5, 0.25, '#B6CBE0', 0.44);
+    addGroup(34, 'nutrient', 1.2, 2.8, 0.4, '#5CE6C6', 0.62);
 
     const drawFrame = (time: number) => {
       const t = time * 0.001;
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle microscope field vignette
-      const bgGrad = ctx.createRadialGradient(width * 0.5, height * 0.48, 30, width * 0.5, height * 0.5, Math.max(width, height) * 0.62);
-      bgGrad.addColorStop(0, 'rgba(16, 38, 52, 0.92)');
-      bgGrad.addColorStop(0.58, 'rgba(9, 22, 33, 0.96)');
-      bgGrad.addColorStop(1, 'rgba(7, 18, 28, 1)');
+      // Luminous ocean-dusk microscope field
+      const bgGrad = ctx.createRadialGradient(width * 0.5, height * 0.48, 30, width * 0.5, height * 0.5, Math.max(width, height) * 0.66);
+      bgGrad.addColorStop(0, 'rgba(27, 71, 110, 0.94)');
+      bgGrad.addColorStop(0.55, 'rgba(19, 47, 77, 0.97)');
+      bgGrad.addColorStop(1, 'rgba(16, 35, 58, 1)');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
       // Subtle concentric microscopy reticle rings
       ctx.save();
-      ctx.strokeStyle = 'rgba(101, 223, 189, 0.07)';
+      ctx.strokeStyle = 'rgba(92, 230, 198, 0.11)';
       ctx.lineWidth = 1;
       [0.24, 0.38, 0.52].forEach((frac) => {
         ctx.beginPath();
@@ -143,8 +143,8 @@ export const HeroMicroCanvas: React.FC = () => {
           if (b.kind === 'organic') continue;
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
           if (dist < 82) {
-            const op = (1 - dist / 82) * 0.16;
-            ctx.strokeStyle = a.kind === 'protozoa' ? `rgba(169,138,232,${op})` : `rgba(101,223,189,${op})`;
+            const op = (1 - dist / 82) * 0.24;
+            ctx.strokeStyle = a.kind === 'protozoa' ? `rgba(182,152,245,${op})` : `rgba(92,230,198,${op})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -185,7 +185,7 @@ export const HeroMicroCanvas: React.FC = () => {
 
           // Rod capsule
           ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = 'rgba(101, 223, 189, 0.15)';
+          ctx.fillStyle = 'rgba(92, 230, 198, 0.2)';
           ctx.strokeStyle = p.color;
           ctx.lineWidth = 1.5;
           ctx.beginPath();
@@ -193,37 +193,37 @@ export const HeroMicroCanvas: React.FC = () => {
           ctx.fill();
           ctx.stroke();
           // Nucleoid hint
-          ctx.fillStyle = 'rgba(101, 223, 189, 0.45)';
+          ctx.fillStyle = 'rgba(92, 230, 198, 0.52)';
           ctx.beginPath();
           ctx.ellipse(0, 0, p.r * 0.42, p.r * 0.16, 0, 0, Math.PI * 2);
           ctx.fill();
         } else if (p.kind === 'alga') {
           // Glowing microalga with cup chloroplast
-          const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, p.r * 1.45);
-          glow.addColorStop(0, 'rgba(91, 168, 181, 0.25)');
-          glow.addColorStop(1, 'rgba(91, 168, 181, 0)');
+          const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, p.r * 1.5);
+          glow.addColorStop(0, 'rgba(99, 194, 214, 0.32)');
+          glow.addColorStop(1, 'rgba(99, 194, 214, 0)');
           ctx.fillStyle = glow;
           ctx.beginPath();
-          ctx.arc(0, 0, p.r * 1.45, 0, Math.PI * 2);
+          ctx.arc(0, 0, p.r * 1.5, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = 'rgba(101, 223, 189, 0.16)';
-          ctx.strokeStyle = '#65DFBD';
+          ctx.fillStyle = 'rgba(92, 230, 198, 0.22)';
+          ctx.strokeStyle = '#5CE6C6';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.arc(0, 0, p.r * 0.68, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
 
-          ctx.fillStyle = 'rgba(101, 223, 189, 0.35)';
+          ctx.fillStyle = 'rgba(92, 230, 198, 0.42)';
           ctx.beginPath();
           ctx.arc(0, p.r * 0.14, p.r * 0.42, 0.1, Math.PI - 0.1);
           ctx.fill();
 
           // Flagella
           const fWave = Math.sin(t * 5.2 + p.phase) * 4;
-          ctx.strokeStyle = 'rgba(101, 223, 189, 0.5)';
+          ctx.strokeStyle = 'rgba(92, 230, 198, 0.58)';
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(-2, -p.r * 0.68);
@@ -232,17 +232,17 @@ export const HeroMicroCanvas: React.FC = () => {
           ctx.quadraticCurveTo(8, -p.r - 4 - fWave, 13, -p.r - 7);
           ctx.stroke();
         } else if (p.kind === 'protozoa') {
-          const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, p.r * 1.35);
-          glow.addColorStop(0, 'rgba(169, 138, 232, 0.24)');
-          glow.addColorStop(1, 'rgba(169, 138, 232, 0)');
+          const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, p.r * 1.4);
+          glow.addColorStop(0, 'rgba(182, 152, 245, 0.32)');
+          glow.addColorStop(1, 'rgba(182, 152, 245, 0)');
           ctx.fillStyle = glow;
           ctx.beginPath();
-          ctx.arc(0, 0, p.r * 1.35, 0, Math.PI * 2);
+          ctx.arc(0, 0, p.r * 1.4, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = 'rgba(169, 138, 232, 0.13)';
-          ctx.strokeStyle = '#A98AE8';
+          ctx.fillStyle = 'rgba(182, 152, 245, 0.18)';
+          ctx.strokeStyle = '#B698F5';
           ctx.lineWidth = 1.6;
           ctx.beginPath();
           ctx.ellipse(0, 0, p.r * 0.9, p.r * 0.48, 0, 0, Math.PI * 2);
@@ -250,7 +250,7 @@ export const HeroMicroCanvas: React.FC = () => {
           ctx.stroke();
 
           // Cilia ticks
-          ctx.strokeStyle = 'rgba(169, 138, 232, 0.45)';
+          ctx.strokeStyle = 'rgba(182, 152, 245, 0.55)';
           ctx.lineWidth = 0.9;
           for (let c = 0; c < 14; c++) {
             const ang = (c / 14) * Math.PI * 2;
@@ -264,11 +264,11 @@ export const HeroMicroCanvas: React.FC = () => {
           }
 
           // Macronucleus & vacuole
-          ctx.fillStyle = 'rgba(169, 138, 232, 0.38)';
+          ctx.fillStyle = 'rgba(182, 152, 245, 0.45)';
           ctx.beginPath();
           ctx.ellipse(3, 0, p.r * 0.25, p.r * 0.15, 0, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = 'rgba(233, 184, 114, 0.65)';
+          ctx.strokeStyle = 'rgba(242, 197, 114, 0.78)';
           ctx.beginPath();
           ctx.arc(-p.r * 0.38, 2, 3, 0, Math.PI * 2);
           ctx.stroke();
@@ -307,7 +307,7 @@ export const HeroMicroCanvas: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-3xl border border-[#65DFBD]/20 bg-[#07121C] shadow-[0_24px_80px_-24px_rgba(101,223,189,0.22)]">
+    <div className="relative h-full w-full overflow-hidden rounded-xl border border-[#B6D6F2]/22 bg-[#132F4D] shadow-[0_24px_60px_-24px_rgba(6,16,30,0.65)]">
       <canvas
         ref={canvasRef}
         className="block h-full w-full cursor-crosshair"
@@ -324,36 +324,19 @@ export const HeroMicroCanvas: React.FC = () => {
         }}
       />
 
-      {/* Microscope Viewport HUD overlays */}
-      <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono tracking-wider text-[#91A9B1]">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#65DFBD]/25 bg-[#07121C]/75 px-3 py-1 text-[#65DFBD] backdrop-blur-md">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#65DFBD] mv-pulse-dot" />
-          CONCEPTUAL FIELD VIEW
-        </span>
-        <span className="hidden rounded-full border border-white/10 bg-[#07121C]/70 px-3 py-1 backdrop-blur-md sm:inline-block">
-          400× · DARK-FIELD ILLUMINATION
-        </span>
+      <div className="pointer-events-none absolute top-4 left-4 text-xs text-[#F1F7FB] bg-[#12253E]/82 border border-[#B6D6F2]/20 rounded-md px-2.5 py-1">
+        A digital world of microbial life.
       </div>
 
-      <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-2">
-        <div className="rounded-xl border border-white/10 bg-[#07121C]/80 px-3.5 py-2 backdrop-blur-md">
-          <div className="text-xs font-medium text-[#E7F2F2]">A digital world of microbial life.</div>
-          <div className="mt-0.5 text-[11px] text-[#91A9B1]">Move cursor to perturb nutrient &amp; cell flow</div>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5 rounded-xl border border-white/10 bg-[#07121C]/80 px-3 py-2 text-[10px] font-mono text-[#91A9B1] backdrop-blur-md">
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#65DFBD]" /> Bacteria
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#5BA8B5]" /> Microalgae
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#A98AE8]" /> Protozoa
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#E9B872]" /> Fungi
-          </span>
+      <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#B6CBE0]">
+        <span className="bg-[#12253E]/82 border border-[#B6D6F2]/20 rounded-md px-2.5 py-1">
+          Move your cursor across the lens
+        </span>
+        <div className="flex flex-wrap items-center gap-3 bg-[#12253E]/82 border border-[#B6D6F2]/20 rounded-md px-2.5 py-1 text-[11px]">
+          <span className="text-[#5CE6C6]">Bacteria</span>
+          <span className="text-[#63C2D6]">Algae</span>
+          <span className="text-[#B698F5]">Protozoa</span>
+          <span className="text-[#F2C572]">Fungi</span>
         </div>
       </div>
     </div>

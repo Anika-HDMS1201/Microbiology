@@ -1,194 +1,149 @@
 import React, { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, ArrowUpRight, Database } from 'lucide-react';
-import {
-  ORGANISMS,
-  ORGANISM_CATEGORIES,
-  type OrganismCategory,
-  type OrganismProfile,
-} from '../data/organisms';
+import { Search } from 'lucide-react';
+import { ORGANISMS, ORGANISM_CATEGORIES, type OrganismCategory } from '../data/organisms';
+import { SIMPLE_ORGANISMS } from '../data/simpleCopy';
+import { useApp } from '../context/AppContext';
 import { OrganismDiagram } from '../components/OrganismDiagram';
-import { OrganismDrawer } from '../components/OrganismDrawer';
+import { DepthToggle } from '../components/DepthToggle';
 
 export const OrganismDatabasePage: React.FC = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const { depth, openOrganism } = useApp();
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<OrganismCategory | 'All'>('All');
-  const [ecoFilter, setEcoFilter] = useState<'all' | 'freshwater' | 'soil' | 'fermentation'>('all');
-
-  const initialSelected = useMemo(() => {
-    const id = searchParams.get('selected');
-    return id ? ORGANISMS.find((o) => o.id === id) || null : null;
-  }, [searchParams]);
-
-  const [selected, setSelected] = useState<OrganismProfile | null>(initialSelected);
-
-  const openProfile = (org: OrganismProfile) => {
-    setSelected(org);
-    setSearchParams({ selected: org.id });
-  };
-
-  const closeProfile = () => {
-    setSelected(null);
-    setSearchParams({});
-  };
+  const [activeCategory, setActiveCategory] = useState<'All' | OrganismCategory>('All');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return ORGANISMS.filter((org) => {
-      if (category !== 'All' && org.category !== category) return false;
-      if (ecoFilter !== 'all' && !org.ecosystems.includes(ecoFilter)) return false;
+      if (activeCategory !== 'All' && org.category !== activeCategory) return false;
       if (!q) return true;
+      const simple = SIMPLE_ORGANISMS[org.id];
       return (
         org.scientificName.toLowerCase().includes(q) ||
         org.commonName.toLowerCase().includes(q) ||
-        org.ecologicalRole.toLowerCase().includes(q) ||
-        org.habitat.toLowerCase().includes(q) ||
-        org.metabolism.toLowerCase().includes(q) ||
         org.category.toLowerCase().includes(q) ||
-        org.ncbiTaxId.includes(q)
+        org.ecologicalRole.toLowerCase().includes(q) ||
+        (simple?.nickname.toLowerCase().includes(q) ?? false) ||
+        (simple?.superpower.toLowerCase().includes(q) ?? false)
       );
     });
-  }, [query, category, ecoFilter]);
+  }, [query, activeCategory]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#A98AE8]">
-            Verified Taxonomic Library
-          </span>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#E7F2F2] sm:text-4xl">
-            Microorganism Database
+    <div className="max-w-7xl mx-auto px-6 py-12 lg:py-16 space-y-10">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="max-w-2xl space-y-3">
+          <p className="text-sm text-[#5CE6C6] font-medium">Microorganism Library</p>
+          <h1 className="text-3xl lg:text-5xl font-bold text-[#F1F7FB] tracking-tight leading-tight">
+            Meet the invisible builders.
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#91A9B1] sm:text-base">
-            Explore curated microorganism profiles spanning all major microbial groups. Each entry carries real NCBI Taxonomy IDs, morphological illustrations, metabolism, and ecological significance.
+          <p className="text-base text-[#B6CBE0] leading-relaxed">
+            {depth === 'simple'
+              ? 'Click any microbe to spin its 3D model and see its job in plain English.'
+              : 'Search verified bacterial, fungal, algal, protozoan, archaeal, and viral profiles with NCBI Taxonomy IDs.'}
           </p>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#101F2A] px-3.5 py-1.5 font-mono text-xs text-[#91A9B1]">
-          <Database className="h-3.5 w-3.5 text-[#65DFBD]" />
-          Showing {filtered.length} of {ORGANISMS.length} taxa
-        </div>
+        <DepthToggle />
       </div>
 
-      {/* Search & Filter Controls */}
-      <div className="mt-8 space-y-4 rounded-2xl border border-white/10 bg-[#101F2A]/75 p-4 sm:p-5">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#91A9B1]" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by scientific name, role, habitat, metabolism, or NCBI Taxon ID..."
-              className="w-full rounded-xl border border-white/10 bg-[#07121C] py-2.5 pr-4 pl-10 text-sm text-[#E7F2F2] placeholder-[#91A9B1]/60 outline-none focus:border-[#65DFBD]/50"
-            />
-          </div>
-
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal className="h-4 w-4 text-[#91A9B1]" />
-            <select
-              value={ecoFilter}
-              onChange={(e) => setEcoFilter(e.target.value as typeof ecoFilter)}
-              className="rounded-xl border border-white/10 bg-[#07121C] px-3 py-2.5 text-xs text-[#E7F2F2] outline-none focus:border-[#65DFBD]/50"
-              aria-label="Filter by ecosystem"
-            >
-              <option value="all">All Ecosystems</option>
-              <option value="freshwater">Freshwater Ecosystem</option>
-              <option value="soil">Soil Ecosystem</option>
-              <option value="fermentation">Fermentation Ecosystem</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Category Pills */}
-        <div className="flex flex-wrap gap-2">
+      {/* Filter toolbar */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#B6D6F2]/16">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#162C47]/85 border border-[#B6D6F2]/20">
           {(['All', ...ORGANISM_CATEGORIES] as const).map((cat) => (
             <button
               key={cat}
               type="button"
-              onClick={() => setCategory(cat)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-                category === cat
-                  ? 'bg-[#65DFBD] text-[#07121C]'
-                  : 'border border-white/10 bg-[#07121C]/70 text-[#91A9B1] hover:border-[#65DFBD]/40 hover:text-[#E7F2F2]'
+              onClick={() => setActiveCategory(cat)}
+              className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                activeCategory === cat
+                  ? 'bg-[#5CE6C6] text-[#0F2034]'
+                  : 'text-[#B6CBE0] hover:text-[#F1F7FB]'
               }`}
             >
               {cat}
             </button>
           ))}
         </div>
+
+        <div className="relative w-full lg:w-80">
+          <Search className="w-4 h-4 text-[#B6CBE0] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search name, job, or type..."
+            aria-label="Search microorganisms"
+            className="w-full rounded-lg bg-[#162C47]/85 border border-[#B6D6F2]/20 pl-10 pr-4 py-2 text-sm text-[#F1F7FB] placeholder:text-[#B6CBE0]/65 focus:border-[#5CE6C6] outline-none"
+          />
+        </div>
       </div>
 
-      {/* Results Grid */}
+      {/* Results count */}
+      <p className="text-xs text-[#B6CBE0] tabular-nums">
+        Showing {filtered.length} of {ORGANISMS.length} organisms
+      </p>
+
+      {/* Grid */}
       {filtered.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-white/10 bg-[#101F2A]/60 p-12 text-center">
-          <p className="text-sm font-medium text-[#E7F2F2]">No organisms match your current search or filters.</p>
+        <div className="mv-surface rounded-xl p-12 text-center space-y-3">
+          <p className="text-base font-semibold text-[#F1F7FB]">No matching microbes found</p>
+          <p className="text-sm text-[#B6CBE0]">Try a simpler word or clear the category filter.</p>
           <button
             type="button"
             onClick={() => {
               setQuery('');
-              setCategory('All');
-              setEcoFilter('all');
+              setActiveCategory('All');
             }}
-            className="mt-4 rounded-full border border-[#65DFBD]/40 bg-[#65DFBD]/12 px-4 py-1.5 text-xs font-medium text-[#65DFBD]"
+            className="mt-2 px-4 py-2 rounded-lg bg-[#5CE6C6] text-[#0F2034] text-xs font-semibold hover:bg-[#7CECD2] transition-colors"
           >
             Reset Filters
           </button>
         </div>
       ) : (
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((org) => (
-            <button
-              key={org.id}
-              type="button"
-              onClick={() => openProfile(org)}
-              className="group mv-card mv-card-hover flex h-full flex-col rounded-2xl p-5 text-left"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="rounded-2xl border border-white/8 bg-[#07121C] p-2">
-                  <OrganismDiagram type={org.morphologyType} color={org.accentColor} size={72} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.map((org) => {
+            const simple = SIMPLE_ORGANISMS[org.id];
+            return (
+              <button
+                key={org.id}
+                type="button"
+                onClick={() => openOrganism(org.id)}
+                className="mv-surface-interactive rounded-xl p-6 text-left flex flex-col gap-5 h-full group"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="space-y-1 min-w-0">
+                    <p className="text-xs text-[#B6CBE0] truncate">
+                      {org.category} · {org.sizeRange}
+                    </p>
+                    <h2 className="text-lg font-bold text-[#F1F7FB] group-hover:text-[#5CE6C6] transition-colors leading-snug">
+                      {depth === 'simple' && simple ? simple.nickname : org.scientificName}
+                    </h2>
+                    <p className="text-xs italic text-[#B6CBE0] truncate">
+                      {depth === 'simple' ? org.scientificName : org.commonName}
+                    </p>
+                  </div>
+                  <div className="shrink-0">
+                    <OrganismDiagram type={org.morphologyType} color={org.accentColor} size={68} />
+                  </div>
                 </div>
-                <div className="flex flex-col items-end gap-1.5">
-                  <span
-                    className="rounded-full px-2.5 py-0.5 text-[10px] font-medium"
-                    style={{ backgroundColor: `${org.accentColor}1C`, color: org.accentColor }}
-                  >
-                    {org.category}
+
+                <p className="text-sm text-[#B6CBE0] leading-relaxed flex-1">
+                  {depth === 'simple' && simple ? simple.superpower : org.ecologicalRole}
+                </p>
+
+                <div className="flex items-center justify-between pt-3 border-t border-[#B6D6F2]/16 text-xs">
+                  <span className="text-[#B6CBE0] capitalize">
+                    {org.ecosystems.join(' · ')}
                   </span>
-                  <span className="font-mono text-[10px] text-[#91A9B1]">txid:{org.ncbiTaxId}</span>
+                  <span className="font-medium text-[#5CE6C6] whitespace-nowrap">
+                    Inspect in 3D →
+                  </span>
                 </div>
-              </div>
-
-              <h3 className="mt-4 text-lg font-semibold italic text-[#E7F2F2] group-hover:text-[#65DFBD] transition">
-                {org.scientificName}
-              </h3>
-              <p className="text-xs font-medium text-[#5BA8B5]">{org.commonName}</p>
-              <p className="mt-2.5 flex-1 text-xs leading-relaxed text-[#91A9B1]">{org.ecologicalRole}</p>
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {org.ecosystems.map((eco) => (
-                  <span
-                    key={eco}
-                    className="rounded-md border border-white/8 bg-[#07121C]/70 px-2 py-0.5 text-[10px] capitalize text-[#91A9B1]"
-                  >
-                    {eco}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-4 flex items-center justify-between border-t border-white/8 pt-3 text-xs">
-                <span className="text-[#91A9B1]">{org.sizeRange}</span>
-                <span className="inline-flex items-center gap-1 font-medium text-[#65DFBD]">
-                  Inspect Profile <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </div>
       )}
-
-      <OrganismDrawer organism={selected} onClose={closeProfile} />
     </div>
   );
 };
